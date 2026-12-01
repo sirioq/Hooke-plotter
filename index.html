@@ -1829,9 +1829,9 @@ function exportImage() {
   const xExp = (v => (isNaN(v)||v===0)?null:v)(parseInt(document.getElementById('xExp').value,10));
   const yExp = (v => (isNaN(v)||v===0)?null:v)(parseInt(document.getElementById('yExp').value,10));
   function unitStr(units, exp) {
-    if (exp!==null && units) return `10^${exp} ${units}`;
-    if (exp!==null) return `10^${exp}`;
-    return units || '';
+    if (exp!==null && units) return `10<sup>${exp}</sup> ${sup(units)}`;
+    if (exp!==null) return `10<sup>${exp}</sup>`;
+    return units ? sup(units) : '';
   }
   const xUnitStr = unitStr(xU, xExp);
   const yUnitStr = unitStr(yU, yExp);
@@ -1843,15 +1843,15 @@ function exportImage() {
   if (eqEl && eqEl.innerHTML !== '—') statLines.push({text: stripTags(eqEl.innerHTML), svg: htmlToSVG(eqEl.innerHTML)});
   if (document.getElementById('pillGrad').style.display !== 'none') {
     const g = stripTags(document.getElementById('statGrad').innerHTML);
-    statLines.push({text: `Gradient: ${g}${gradUnit ? ' ' + gradUnit : ''}`, svg: `Gradient: ${htmlToSVG(document.getElementById('statGrad').innerHTML)}${gradUnit ? ' ' + esc(gradUnit) : ''}`});
+    statLines.push({text: `Gradient: ${g}${gradUnit ? ' ' + stripTags(gradUnit) : ''}`, svg: `Gradient: ${htmlToSVG(document.getElementById('statGrad').innerHTML)}${gradUnit ? ' ' + htmlToSVG(gradUnit) : ''}`});
   }
   if (document.getElementById('pillIntercept').style.display !== 'none') {
     const ic = stripTags(document.getElementById('statIntercept').innerHTML);
-    statLines.push({text: `y-intercept: ${ic}${intUnit ? ' ' + intUnit : ''}`, svg: `y-intercept: ${htmlToSVG(document.getElementById('statIntercept').innerHTML)}${intUnit ? ' ' + esc(intUnit) : ''}`});
+    statLines.push({text: `y-intercept: ${ic}${intUnit ? ' ' + stripTags(intUnit) : ''}`, svg: `y-intercept: ${htmlToSVG(document.getElementById('statIntercept').innerHTML)}${intUnit ? ' ' + htmlToSVG(intUnit) : ''}`});
   }
   if (document.getElementById('pillMaxGrad').style.display !== 'none') {
     const mg = stripTags(document.getElementById('statMaxGrad').innerHTML);
-    statLines.push({text: `Max gradient: ${mg}${gradUnit ? ' ' + gradUnit : ''}`, svg: `Max gradient: ${htmlToSVG(document.getElementById('statMaxGrad').innerHTML)}${gradUnit ? ' ' + esc(gradUnit) : ''}`});
+    statLines.push({text: `Max gradient: ${mg}${gradUnit ? ' ' + stripTags(gradUnit) : ''}`, svg: `Max gradient: ${htmlToSVG(document.getElementById('statMaxGrad').innerHTML)}${gradUnit ? ' ' + htmlToSVG(gradUnit) : ''}`});
   }
 
   const LINE_H = 20;
