@@ -1835,8 +1835,12 @@ function exportImage() {
   }
   const xUnitStr = unitStr(xU, xExp);
   const yUnitStr = unitStr(yU, yExp);
-  const gradUnit = yUnitStr && xUnitStr ? `${yUnitStr} / ${xUnitStr}` : yUnitStr || xUnitStr || '';
-  const intUnit  = yUnitStr;
+  // The gradient / intercept values already include the axes' powers of ten
+  // (they are shown in the base units), so the units here must NOT repeat the 10^n.
+  const xBase = xU ? sup(xU) : '';
+  const yBase = yU ? sup(yU) : '';
+  const gradUnit = yBase && xBase ? `${yBase} / ${xBase}` : yBase || (xBase ? `1 / ${xBase}` : '');
+  const intUnit  = yBase;
 
   const statLines = [];
   const eqEl = document.getElementById('statEq');
